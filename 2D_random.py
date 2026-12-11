@@ -10,14 +10,14 @@ for _ in range(steps):
     particles+=step 
 
 dist = np.sqrt(particles[:,0]**2 + particles[:,1]**2)
-dist = np.round(dist,decimals=2)
-value , count = np.unique(dist,return_counts=True)
-plt.plot(value,count/n)
+count, edges = np.histogram(dist, bins=100, density=True)
+plt.plot((edges[:-1] + edges[1:]) / 2, count)
 plt.xlabel("radial distance")
 plt.ylabel("probability density")
 plt.show()
 
-counts, xedges, yedges = np.histogram2d(particles[:, 0], particles[:, 1], bins=1000)
+edges = np.arange(particles.min() - 0.5, particles.max() + 8.5, 8)
+counts, xedges, yedges = np.histogram2d(particles[:, 0], particles[:, 1], bins=[edges, edges])
 
 xc = (xedges[:-1] + xedges[1:]) / 2
 yc = (yedges[:-1] + yedges[1:]) / 2
