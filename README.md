@@ -17,4 +17,8 @@ At each step, every particle moves independently by `-1`, `0`, or `+1` along eac
 
 ![1D Random Walk](1D_random_fig.png)
 
+##2D output 
+![2D Random Walk](2D_random_fig.png)
+![2D_Random_Wak_Heatmap](2D_random_heatmap.png)
+
 Since each single step is chosen uniformly from `{-1, 0, 1}`, the variance per step is $2/3$. Over $10,000$ steps, that gives a standard deviation of $\sigma = \sqrt{20000/3} \approx 81.65$ and a peak density around $0.0049$ at zero, which matches the plot nicely.
